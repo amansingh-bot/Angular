@@ -1,0 +1,95 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">
+      <strong>🛍️ RevShop</strong>
+    </a>
+    
+    <button class="navbar-toggler" (click)="toggleMenu()" type="button">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuOpen">
+      <!-- Center Navigation Links -->
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item" *ngIf="isLoggedIn && isCustomer">
+          <a class="nav-link" routerLink="/customer/products" routerLinkActive="active">
+            Browse Products
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isCustomer">
+          <a class="nav-link" routerLink="/customer/cart" routerLinkActive="active">
+            🛒 Cart
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isCustomer">
+          <a class="nav-link" routerLink="/customer/orders" routerLinkActive="active">
+            My Orders
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isSeller">
+          <a class="nav-link" routerLink="/seller/dashboard" routerLinkActive="active">
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isSeller">
+          <a class="nav-link" routerLink="/seller/products" routerLinkActive="active">
+            My Products
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isSeller">
+          <a class="nav-link" routerLink="/seller/orders" routerLinkActive="active">
+            Orders
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isAdmin">
+          <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isAdmin">
+          <a class="nav-link" routerLink="/admin/products" routerLinkActive="active">
+            Products
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isAdmin">
+          <a class="nav-link" routerLink="/admin/orders" routerLinkActive="active">
+            Orders
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && isAdmin">
+          <a class="nav-link" routerLink="/admin/users" routerLinkActive="active">
+            Users
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right side: User menu -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown" *ngIf="isLoggedIn">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+            {{ currentUser?.name }} ({{ currentRole }})
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" routerLink="/profile">My Profile</a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item text-danger" (click)="logout()">Logout</a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link" routerLink="/auth/login">
+            Login
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link" routerLink="/auth/register">
+            Register
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

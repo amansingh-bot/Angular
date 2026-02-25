@@ -1,0 +1,101 @@
+<div class="register-container">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-6 col-lg-5">
+        <div class="register-card card">
+          <div class="card-body p-5">
+            <h1 class="text-center mb-4">
+              <strong>Admin Registration</strong>
+            </h1>
+
+            <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+              {{ error }}
+            </div>
+
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+              <!-- Name -->
+              <div class="form-group mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  formControlName="name"
+                  [class.is-invalid]="submitted && f['name'].errors"
+                  placeholder="Enter your full name"
+                >
+              </div>
+
+              <!-- Email -->
+              <div class="form-group mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  formControlName="email"
+                  [class.is-invalid]="submitted && f['email'].errors"
+                  placeholder="Enter your email"
+                >
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group mb-3">
+                <label for="phone" class="form-label">Phone</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="phone"
+                  formControlName="phone"
+                  [class.is-invalid]="submitted && f['phone'].errors"
+                  placeholder="Enter your phone number"
+                >
+              </div>
+
+              <!-- Password -->
+              <div class="form-group mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  formControlName="password"
+                  [class.is-invalid]="submitted && f['password'].errors"
+                  placeholder="Enter your password"
+                >
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="form-group mb-4">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="confirmPassword"
+                  formControlName="confirmPassword"
+                  [class.is-invalid]="submitted && (f['confirmPassword'].errors || registerForm.errors?.['passwordMismatch'])"
+                  placeholder="Confirm your password"
+                >
+              </div>
+
+              <!-- Register Button -->
+              <button
+                type="submit"
+                class="btn btn-primary w-100 mb-3"
+                [disabled]="loading"
+              >
+                {{ loading ? 'Registering...' : 'Register as Admin' }}
+              </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="text-center">
+              <small class="text-muted">Already have an account?</small>
+              <a routerLink="/auth/login" class="ms-2">Login here</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

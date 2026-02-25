@@ -1,0 +1,83 @@
+<div class="login-container">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-6 col-lg-5">
+        <div class="login-card card">
+          <div class="card-body p-5">
+            <h1 class="text-center mb-4">
+              <strong>RevShop Login</strong>
+            </h1>
+
+            <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+              {{ error }}
+            </div>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <!-- Email -->
+              <div class="form-group mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  formControlName="email"
+                  [class.is-invalid]="submitted && f['email'].errors"
+                  placeholder="Enter your email"
+                >
+                <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+                  <span *ngIf="f['email'].errors['required']">Email is required</span>
+                  <span *ngIf="f['email'].errors['email']">Please enter a valid email</span>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="form-group mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  formControlName="password"
+                  [class.is-invalid]="submitted && f['password'].errors"
+                  placeholder="Enter your password"
+                >
+                <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+                  <span *ngIf="f['password'].errors['required']">Password is required</span>
+                  <span *ngIf="f['password'].errors['minlength']">Password must be at least 6 characters</span>
+                </div>
+              </div>
+
+              <!-- Login Button -->
+              <button
+                type="submit"
+                class="btn btn-primary w-100 mb-3"
+                [disabled]="loading"
+              >
+                <span *ngIf="loading" class="spinner spinner-border spinner-border-sm me-2"></span>
+                {{ loading ? 'Logging in...' : 'Login' }}
+              </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="text-center mb-4">
+              <small class="text-muted">Don't have an account?</small>
+            </div>
+
+            <!-- Register Options -->
+            <div class="register-options">
+              <a routerLink="/auth/register" class="btn btn-outline-secondary w-100 mb-2">
+                Register as Customer
+              </a>
+              <a routerLink="/auth/register-seller" class="btn btn-outline-info w-100 mb-2">
+                Register as Seller
+              </a>
+              <a routerLink="/auth/register-admin" class="btn btn-outline-warning w-100">
+                Register as Admin
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
